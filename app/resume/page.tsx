@@ -73,13 +73,14 @@ export default function ResumePage() {
       />
 
       {/*
-        Three blocks: intro and buttons, the sheet, then the details. On a
-        phone they stack in that order, so the preview comes right after the
-        download; on desktop the sheet takes the right column.
+        Three blocks: intro and buttons, the sheet, then the details. Below
+        1280px they stack in that order, so the preview comes right after the
+        download; wider, the sheet takes the right column. (At 1024px a
+        640px sheet would leave the heading about 180px.)
       */}
-      <div className="relative mx-auto grid max-w-6xl gap-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,640px)] lg:grid-rows-[auto_1fr] lg:gap-x-20 lg:gap-y-14">
+      <div className="relative mx-auto grid max-w-6xl gap-16 xl:grid-cols-[minmax(0,1fr)_minmax(0,640px)] xl:grid-rows-[auto_1fr] xl:gap-x-20 xl:gap-y-14">
         {/* ── Words and buttons ─────────────────────────────────────── */}
-        <div className="lg:col-start-1 lg:row-start-1">
+        <div className="xl:col-start-1 xl:row-start-1">
           <Breadcrumbs trail={[{ name: "Home", href: "/" }, { name: "Resume" }]} />
 
           <h1
@@ -88,8 +89,7 @@ export default function ResumePage() {
           >
             <span className="block">Adith&apos;s</span>
             <span
-              className="block"
-              style={{ color: "transparent", WebkitTextStroke: "3px #111" }}
+              className="block text-transparent [-webkit-text-stroke:2px_#111] md:[-webkit-text-stroke:3px_#111]"
             >
               Resume<span className="text-[#E8420A]" style={{ WebkitTextStroke: "0" }}>.</span>
             </span>
@@ -97,13 +97,13 @@ export default function ResumePage() {
 
           <span aria-hidden="true" className="mt-7 block h-[8px] w-[54px] bg-[#A9B26E]" />
 
-          <p className="mt-6 max-w-md font-mono text-base font-bold leading-[1.45] sm:text-lg">
-            Everything on one sheet of A4: internships, projects, patents,
-            awards. Built for a ten-second skim.
+          <p className="mt-6 max-w-md font-mono text-base font-bold leading-[1.5] sm:text-lg">
+            Two internships, a SQL engine and a screen streamer. Somehow it all
+            fits on A4.
           </p>
 
           {/* Actions */}
-          <div className="mt-10 flex flex-wrap items-start gap-x-6 gap-y-5">
+          <div className="mt-10 flex flex-wrap items-center gap-x-10 gap-y-5">
             <a
               href={resume.path}
               download={resume.fileName}
@@ -124,46 +124,37 @@ export default function ResumePage() {
                   aria-hidden="true"
                   size={24}
                   strokeWidth={3.5}
-                  className="motion-safe:group-hover:animate-[resume-drop_0.6s_ease-in-out_infinite_alternate]"
+                  className="motion-safe:group-hover:animate-[resume-dip_280ms_cubic-bezier(0.22,1,0.36,1)_1]"
                 />
               </span>
             </a>
 
+            {/* Secondary: a plain link, so the download is the one button. */}
             <a
               href={resume.path}
               target="_blank"
               rel="noopener"
-              className="group relative block h-[64px] w-[200px] outline-none"
+              className="group inline-flex min-h-[44px] items-center gap-2 self-center text-[16px] uppercase tracking-[-0.02em] underline decoration-[3px] underline-offset-[6px] outline-none transition-colors hover:text-[#E8420A] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-4 focus-visible:outline-[#E8420A]"
+              style={{ fontFamily: "var(--font-archivo), sans-serif" }}
             >
-              <span
+              Open PDF
+              <ArrowUpRight
                 aria-hidden="true"
-                className="absolute inset-0 translate-x-[8px] translate-y-[8px] border-[4px] border-[#111] bg-[#111]"
+                size={20}
+                strokeWidth={3.25}
+                className="transition-transform duration-200 group-hover:-translate-y-[2px] group-hover:translate-x-[2px]"
               />
-              <span className="absolute inset-0 flex items-center justify-center gap-3 border-[4px] border-[#111] bg-[#FFFDF5] transition-transform duration-150 ease-out group-hover:-translate-x-[3px] group-hover:-translate-y-[3px] group-active:translate-x-[2px] group-active:translate-y-[2px] group-focus-visible:outline group-focus-visible:outline-[3px] group-focus-visible:outline-offset-4 group-focus-visible:outline-[#E8420A]">
-                <span
-                  className="text-[16px] font-black uppercase tracking-[-0.03em]"
-                  style={{ fontFamily: "var(--font-archivo), sans-serif" }}
-                >
-                  Open in tab
-                </span>
-                <ArrowUpRight
-                  aria-hidden="true"
-                  size={22}
-                  strokeWidth={3.25}
-                  className="transition-transform duration-200 group-hover:-translate-y-[2px] group-hover:translate-x-[2px]"
-                />
-              </span>
             </a>
           </div>
         </div>
 
         {/* ── The sheet ─────────────────────────────────────────────── */}
-        <div className="relative pr-4 pt-6 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:pr-0">
+        <div className="relative pr-4 pt-6 xl:col-start-2 xl:row-span-2 xl:row-start-1 xl:pr-0">
           <ResumeSheet />
         </div>
 
         {/* ── Details ───────────────────────────────────────────────── */}
-        <div className="sm:flex sm:items-end sm:gap-12 lg:col-start-1 lg:row-start-2 lg:block">
+        <div className="sm:flex sm:items-end sm:gap-12 xl:col-start-1 xl:row-start-2 xl:block">
           {/* Spec receipt */}
           <dl className="max-w-sm sm:min-w-[300px] sm:flex-1 border-[3px] border-[#111] bg-[#FFFDF5] px-5 py-4 font-mono text-[13px] uppercase tracking-[0.08em] shadow-[6px_6px_0_0_#111]">
             {SPECS.map(([term, value]) => (
@@ -179,22 +170,21 @@ export default function ResumePage() {
           </dl>
 
           <p
-            className="mt-10 max-w-sm -rotate-2 text-[26px] sm:mt-0 sm:pb-2 lg:mt-10 lg:pb-0 leading-[1.05] text-[#A14A32]"
+            className="mt-10 max-w-sm -rotate-3 text-[28px] leading-[1.05] text-[#A14A32] sm:mt-0 sm:pb-2 xl:mt-10 xl:pb-0"
             style={{ fontFamily: "var(--font-note), cursive" }}
           >
-            Prefer a web page? The{" "}
+            The long version lives on the{" "}
             <Link
               href="/about"
               className="underline decoration-[2px] underline-offset-4 hover:text-[#E8420A]"
             >
-              About page
-            </Link>{" "}
-            has the long version.
+              About page &rarr;
+            </Link>
           </p>
         </div>
       </div>
 
-      <style>{`@keyframes resume-drop{from{transform:translateY(-2px)}to{transform:translateY(4px)}}`}</style>
+      <style>{`@keyframes resume-dip{50%{transform:translateY(5px)}}`}</style>
     </main>
   );
 }

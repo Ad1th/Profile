@@ -5,9 +5,9 @@ import { motion, useReducedMotion } from "framer-motion";
 import { easings } from "@/lib/motion";
 
 /**
- * The third button in the hero row: a sheet of paper with a dog-eared
- * corner and "CV" on it, so it reads as a document before anyone reads the
- * label. Same offset-shadow language as VIEW WORK and GitHub; white paper
+ * The third button in the hero row: a sheet of paper with a lime
+ * dog-eared corner and "CV" on it, so it reads as a document before anyone
+ * reads the label. Same offset-shadow language as VIEW WORK and GitHub; white paper
  * instead of cream so it does not look like a second GitHub square.
  *
  * Hover peels the corner further and lifts the sheet; the shadow block
@@ -29,13 +29,13 @@ export default function HeroResume({
   const reduce = useReducedMotion();
   // The fold scales with the button: about a fifth of its side at rest.
   const fold = Math.round(size * 0.22);
-  const peel = Math.round(size * 0.3);
+  const peel = Math.round(size * 0.33);
 
   return (
     <motion.div
       className="relative shrink-0"
       style={{ width: size, height: size }}
-      initial={{ opacity: 0, y: 24 }}
+      initial={reduce ? false : { opacity: 0, y: 24 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.6, delay, ease: easings.primary }}
     >
@@ -45,7 +45,7 @@ export default function HeroResume({
         className="pointer-events-none absolute inset-0 h-full w-full overflow-visible"
         viewBox={`0 0 ${size} ${size}`}
         style={{ zIndex: 0 }}
-        initial={{ x: 0, y: 0, opacity: 0 }}
+        initial={reduce ? false : { x: 0, y: 0, opacity: 0 }}
         animate={{ x: offset, y: offset, opacity: 1 }}
         transition={{ duration: 0.42, delay: delay + 0.3, ease: easings.primary }}
       >
@@ -75,8 +75,8 @@ export default function HeroResume({
       >
         <Link
           href="/resume"
-          aria-label="Resume"
-          title="Resume (PDF)"
+          aria-label="CV, view resume"
+          title="Resume"
           className="relative flex h-full w-full flex-col items-center justify-center text-[#111] outline-none focus-visible:outline-[3px] focus-visible:outline-offset-4 focus-visible:outline-[#CFDE00]"
         >
           {/* The sheet: border drawn by an SVG so the folded corner keeps it. */}
@@ -95,11 +95,11 @@ export default function HeroResume({
                 hover: { d: sheetPath(size, peel, border) },
                 tap: { d: sheetPath(size, fold, border) },
               }}
-              transition={{ duration: 0.22, ease: easings.paper }}
+              transition={{ duration: 0.2, ease: easings.paper }}
             />
             {/* The flap: the corner folded down onto the page. */}
             <motion.path
-              fill="#E5DED2"
+              fill="#CFDE00"
               stroke="#111"
               strokeWidth={border}
               strokeLinejoin="miter"
@@ -108,7 +108,7 @@ export default function HeroResume({
                 hover: { d: flapPath(size, peel, border) },
                 tap: { d: flapPath(size, fold, border) },
               }}
-              transition={{ duration: 0.22, ease: easings.paper }}
+              transition={{ duration: 0.2, ease: easings.paper }}
             />
           </motion.svg>
 
@@ -117,26 +117,13 @@ export default function HeroResume({
             className="relative leading-none"
             style={{
               fontFamily: "var(--font-anton), 'Arial Black', Impact, sans-serif",
-              fontSize: Math.round(size * 0.38),
+              fontSize: Math.max(20, Math.round(size * 0.46)),
               letterSpacing: "0",
-              marginTop: Math.round(size * 0.1),
-              marginRight: Math.round(size * 0.08),
+              marginTop: Math.round(size * 0.08),
+              marginRight: Math.round(size * 0.06),
             }}
           >
             CV
-          </span>
-          <span
-            aria-hidden="true"
-            className="relative font-mono font-bold uppercase leading-none"
-            style={{
-              fontSize: Math.max(8, Math.round(size * 0.13)),
-              letterSpacing: "0.14em",
-              marginTop: Math.round(size * 0.05),
-              marginRight: Math.round(size * 0.08),
-              color: "#A14A32",
-            }}
-          >
-            PDF
           </span>
         </Link>
       </motion.div>

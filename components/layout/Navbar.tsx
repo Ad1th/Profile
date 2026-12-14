@@ -63,7 +63,17 @@ const SECTIONS = [
  * The resume link: a tilted lime tag with a dog-eared corner, so it reads
  * as "the document" next to the plain section links. Straightens on hover.
  */
-function ResumeTag({ compact = false }: { compact?: boolean }) {
+function ResumeTag({
+  compact = false,
+  current = false,
+  onNavigate,
+}: {
+  compact?: boolean;
+  /** On /resume itself. */
+  current?: boolean;
+  /** Closes the full-screen menu, which the tag sits above on phones. */
+  onNavigate?: () => void;
+}) {
   return (
     <motion.div
       // Below 360px the name needs the room; the menu and hero still link it.
@@ -77,7 +87,10 @@ function ResumeTag({ compact = false }: { compact?: boolean }) {
     >
       <Link
         href="/resume"
-        className="relative inline-flex items-center border-[2px] border-[#111] bg-[#CFDE00] text-[#111] outline-none focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#E8420A]"
+        onClick={onNavigate}
+        aria-current={current ? "page" : undefined}
+        // The ::after pad grows the tap target to 44px without changing the tag.
+        className="relative inline-flex items-center border-[2px] border-[#111] bg-[#CFDE00] text-[#111] outline-none after:absolute after:-inset-x-[6px] after:-inset-y-[9px] after:content-[''] focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#E8420A]"
         style={{
           fontFamily: "var(--font-archivo), sans-serif",
           fontSize: compact ? 12 : 14,
@@ -143,6 +156,16 @@ export default function Navbar() {
     window.addEventListener("resize", sync);
     return () => window.removeEventListener("resize", sync);
   }, []);
+
+  // Escape closes the full-screen menu.
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMobileOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [mobileOpen]);
 
   // ── Active section via IntersectionObserver ────────────────────────────
   useEffect(() => {
@@ -326,7 +349,10 @@ export default function Navbar() {
             );
           })}
 
-          <ResumeTag />
+          <ResumeTag
+            current={pathname === "/resume"}
+            onNavigate={() => setMobileOpen(false)}
+          />
 
           <span className="h-[18px] w-[2px] bg-[#111]" />
 
@@ -353,7 +379,11 @@ export default function Navbar() {
 
         {/* ── Mobile: resume tag + hamburger ─────────────────────────────── */}
         <div className="flex items-center gap-[14px] md:hidden">
-        <ResumeTag compact />
+        <ResumeTag
+          compact
+          current={pathname === "/resume"}
+          onNavigate={() => setMobileOpen(false)}
+        />
         <button
           className="pointer-events-auto flex md:hidden items-center justify-center cursor-pointer"
           onClick={() => setMobileOpen((o) => !o)}
@@ -408,10 +438,12 @@ export default function Navbar() {
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
-            className="fixed inset-0 z-[99] flex flex-col"
+            // Scrolls on short screens: ten rows do not fit a landscape phone.
+            className="fixed inset-0 z-[99] flex flex-col overflow-y-auto overscroll-contain"
             style={{
               background: "#111",
               paddingTop: 80,
+              paddingBottom: 32,
               paddingLeft: 32,
               paddingRight: 32,
             }}

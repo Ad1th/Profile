@@ -84,7 +84,7 @@ export const profile = {
     updated: "2026-12-12",
     pages: 1,
     paper: "A4",
-    size: "175 KB",
+    size: "189 KB",
     preview: {
       path: "/resume/resume-preview.png",
       width: 1654,

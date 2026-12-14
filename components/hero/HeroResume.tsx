@@ -60,6 +60,8 @@ export default function HeroResume({
       <motion.div
         className="absolute inset-0"
         style={{ zIndex: 1 }}
+        // whileTap makes Motion add tabIndex=0; the link inside takes focus.
+        tabIndex={-1}
         initial="rest"
         animate="rest"
         whileHover={reduce ? undefined : "hover"}

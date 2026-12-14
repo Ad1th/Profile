@@ -29,7 +29,7 @@ export default function HeroResume({
   const reduce = useReducedMotion();
   // The fold scales with the button: about a fifth of its side at rest.
   const fold = Math.round(size * 0.22);
-  const peel = Math.round(size * 0.33);
+  const peel = Math.round(size * 0.3);
 
   return (
     <motion.div
@@ -119,8 +119,9 @@ export default function HeroResume({
               fontFamily: "var(--font-anton), 'Arial Black', Impact, sans-serif",
               fontSize: Math.max(20, Math.round(size * 0.46)),
               letterSpacing: "0",
-              marginTop: Math.round(size * 0.08),
-              marginRight: Math.round(size * 0.06),
+              // Nudged down-left so the peeled corner never touches the V.
+              marginTop: Math.round(size * 0.14),
+              marginRight: Math.round(size * 0.12),
             }}
           >
             CV

@@ -36,6 +36,7 @@ import type React from "react";
 import HeroHeadline from "./HeroHeadline";
 import HeroCTA from "./HeroCTA";
 import HeroGitHub from "./HeroGitHub";
+import HeroResume from "./HeroResume";
 import HeroPortrait from "./HeroPortrait";
 import { motion, type MotionValue, type MotionStyle } from "framer-motion";
 import { easings } from "@/lib/motion";
@@ -209,6 +210,9 @@ function HeroDesktop({
               <HeroCTA />
               <div style={{ marginTop: 2 }}>
                 <HeroGitHub size={70} />
+              </div>
+              <div style={{ marginTop: 2 }}>
+                <HeroResume size={70} />
               </div>
             </div>
           </div>
@@ -979,6 +983,7 @@ function CTASmall({
       </motion.button>
     </div>
     <HeroGitHub size={height} border={3} offset={5} />
+    <HeroResume size={height} border={3} offset={5} />
     </div>
   );
 }

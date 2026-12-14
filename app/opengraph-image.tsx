@@ -119,18 +119,6 @@ export default async function Image() {
           </div>
 
           <div style={{ display: "flex", width: 96, height: 5, background: VOLT, marginTop: 34 }} />
-          <div
-            style={{
-              display: "flex",
-              marginTop: 18,
-              fontFamily: "Mono",
-              fontSize: 21,
-              color: "#E8DDD0",
-              letterSpacing: "0.01em",
-            }}
-          >
-            Pressure tested builds with clean internals.
-          </div>
         </div>
 
         {/* Right: who, and the proof strip */}

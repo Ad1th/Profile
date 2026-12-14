@@ -151,7 +151,7 @@ export function homeMarkdown() {
       `${profile.summary} This is the homepage of adith.xyz, Adith's official website.`,
       "/",
     ),
-    "Pressure tested builds with clean internals. Open to internships.",
+    "Open to backend, systems and infrastructure internships.",
     join(
       "## About",
       profile.bio[0],

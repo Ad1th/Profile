@@ -705,21 +705,6 @@ function HeadlineTablet() {
         TASTE.
       </motion.span>
       </h1>
-      <motion.p
-        className="font-mono text-[#E8E8E8] normal-case mt-6"
-        style={{
-          fontSize: 13,
-          fontWeight: 600,
-          letterSpacing: "0.02em",
-          lineHeight: 1.5,
-          maxWidth: 360,
-        }}
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.6, delay: 0.4, ease: easings.primary }}
-      >
-        Pressure tested builds with clean internals.
-      </motion.p>
       <motion.div
         className="mt-8"
         initial={{ opacity: 0, y: 10 }}
@@ -787,21 +772,6 @@ function HeadlineTabletPortrait() {
         TASTE.
       </motion.span>
       </h1>
-      <motion.p
-        className="font-mono text-[#E8E8E8] normal-case mt-5"
-        style={{
-          fontSize: 14,
-          fontWeight: 600,
-          letterSpacing: "0.02em",
-          lineHeight: 1.5,
-          maxWidth: 420,
-        }}
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.6, delay: 0.4, ease: easings.primary }}
-      >
-        Pressure tested builds with clean internals.
-      </motion.p>
       <motion.div
         className="mt-7"
         initial={{ opacity: 0, y: 10 }}
@@ -903,24 +873,8 @@ function HeadlineMobile({ portrait = true }: { portrait?: boolean }) {
           marginBottom: 10,
         }}
       />
-      <motion.p
-        className="font-mono text-[#E8E8E8] normal-case"
-        style={{
-          fontSize: 13,
-          fontWeight: 500,
-          lineHeight: 1.5,
-          opacity: 0.9,
-          marginBottom: 18,
-          letterSpacing: "0.01em",
-        }}
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.6, delay: 0.4, ease: easings.primary }}
-      >
-        Pressure tested builds with clean internals.
-      </motion.p>
       <motion.div
-        style={{ display: "flex", justifyContent: "flex-start", marginTop: -5 }}
+        style={{ display: "flex", justifyContent: "flex-start", marginTop: 8 }}
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6, delay: 0.5, ease: easings.primary }}
@@ -1058,7 +1012,7 @@ function TickerTablet() {
               paddingRight: 48,
             }}
           >
-            OPEN TO INTERN ■ BACKEND ■ CLEAN CODE ■ PRESSURE TESTED BUILDS ■
+            OPEN TO INTERN ■ BACKEND ■ CLEAN CODE ■
           </span>
         ))}
       </div>

@@ -114,24 +114,6 @@ export default function HeroHeadline({
           animate={{ scaleX: 1 }}
           transition={{ duration: 0.4, delay: 0.5 }}
         />
-        <motion.p
-          className="font-mono text-[#E8E8E8] normal-case"
-          style={{
-            fontSize: 16,
-            fontWeight: 700,
-            letterSpacing: "0.02em",
-            lineHeight: 1.46,
-            maxWidth: 380,
-            opacity: 1,
-          }}
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.6, delay: 0.56 }}
-        >
-          Pressure tested builds
-          <br />
-          with clean internals.
-        </motion.p>
       </div>
     </div>
   );

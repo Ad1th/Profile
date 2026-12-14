@@ -30,6 +30,7 @@ import {
 export const personId = `${siteUrl}/#person`;
 export const websiteId = `${siteUrl}/#website`;
 const portraitId = `${siteUrl}/#portrait`;
+export const resumeId = `${siteUrl}/resume#document`;
 
 const person = { "@id": personId };
 
@@ -134,7 +135,26 @@ export function personNode() {
         name: item.title,
         credentialCategory: "certification",
       })),
+    subjectOf: { "@id": resumeId },
     sameAs: [profile.links.github, profile.links.linkedin],
+  };
+}
+
+/** The PDF resume as a document about Adith, by Adith. */
+function resumeNode() {
+  const { resume } = profile;
+  return {
+    "@type": "DigitalDocument",
+    "@id": resumeId,
+    name: `${profile.name} resume`,
+    url: url(resume.path),
+    contentUrl: url(resume.path),
+    encodingFormat: "application/pdf",
+    dateModified: resume.updated,
+    thumbnailUrl: url(resume.preview.path),
+    inLanguage: "en",
+    about: person,
+    author: person,
   };
 }
 
@@ -279,6 +299,30 @@ export function aboutGraph(description: string) {
           acceptedAnswer: { "@type": "Answer", text: a },
         })),
       },
+      breadcrumbNode(trail),
+    ],
+  };
+}
+
+export function resumeGraph(description: string) {
+  const trail = [
+    { name: "Home", path: "/" },
+    { name: "Resume", path: "/resume" },
+  ];
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      webPageNode({
+        path: "/resume",
+        name: `${profile.name} resume`,
+        description,
+        trail,
+        extra: {
+          mainEntity: { "@id": resumeId },
+          about: person,
+        },
+      }),
+      resumeNode(),
       breadcrumbNode(trail),
     ],
   };

@@ -163,9 +163,9 @@ export default function ResumePage() {
         </div>
 
         {/* ── Details ───────────────────────────────────────────────── */}
-        <div className="lg:col-start-1 lg:row-start-2">
+        <div className="sm:flex sm:items-end sm:gap-12 lg:col-start-1 lg:row-start-2 lg:block">
           {/* Spec receipt */}
-          <dl className="max-w-sm border-[3px] border-[#111] bg-[#FFFDF5] px-5 py-4 font-mono text-[13px] uppercase tracking-[0.08em] shadow-[6px_6px_0_0_#111]">
+          <dl className="max-w-sm sm:min-w-[300px] sm:flex-1 border-[3px] border-[#111] bg-[#FFFDF5] px-5 py-4 font-mono text-[13px] uppercase tracking-[0.08em] shadow-[6px_6px_0_0_#111]">
             {SPECS.map(([term, value]) => (
               <div key={term} className="flex items-baseline gap-2 py-[3px]">
                 <dt className="shrink-0 text-[#111]/60">{term}</dt>
@@ -179,7 +179,7 @@ export default function ResumePage() {
           </dl>
 
           <p
-            className="mt-10 max-w-sm -rotate-2 text-[26px] leading-[1.05] text-[#A14A32]"
+            className="mt-10 max-w-sm -rotate-2 text-[26px] sm:mt-0 sm:pb-2 lg:mt-10 lg:pb-0 leading-[1.05] text-[#A14A32]"
             style={{ fontFamily: "var(--font-note), cursive" }}
           >
             Prefer a web page? The{" "}

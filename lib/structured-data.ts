@@ -150,7 +150,6 @@ function resumeNode() {
     url: url(resume.path),
     contentUrl: url(resume.path),
     encodingFormat: "application/pdf",
-    numberOfPages: resume.pages,
     dateModified: resume.updated,
     thumbnailUrl: url(resume.preview.path),
     inLanguage: "en",

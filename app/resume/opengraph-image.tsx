@@ -8,8 +8,8 @@ export const contentType = ogContentType;
 
 export default function Image() {
   return ogCard({
-    eyebrow: "Resume / PDF",
-    title: profile.name,
+    eyebrow: `${profile.name} / PDF`,
+    title: "Resume",
     subtitle:
       "One page: internships, projects, patents and awards. Backend and systems.",
     stat: { value: String(profile.resume.pages), label: "Page, A4" },

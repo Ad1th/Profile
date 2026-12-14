@@ -40,7 +40,7 @@ const nextConfig = {
       beforeFiles: [
         { source: "/index.md", destination: "/md/index" },
         {
-          source: "/:page(about|projects|research).md",
+          source: "/:page(about|resume|projects|research).md",
           destination: "/md/:page",
         },
         {

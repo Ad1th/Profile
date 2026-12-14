@@ -99,6 +99,7 @@ function contactBlock() {
       `Email: ${profile.email}`,
       `GitHub: ${profile.links.github}`,
       `LinkedIn: ${profile.links.linkedin}`,
+      `Resume (PDF): ${page(profile.resume.path)}`,
       `Website: ${siteUrl}`,
     ]),
   );
@@ -222,6 +223,20 @@ export function aboutMarkdown() {
       "## Quick answers",
       quickAnswers.map(({ q, a }) => `### ${q}\n\n${a}`).join("\n\n"),
     ),
+    contactBlock(),
+  );
+}
+
+export function resumeMarkdown() {
+  const { resume } = profile;
+  return doc(
+    header(
+      `${profile.name} resume`,
+      `${profile.name}'s one-page resume, as a PDF.`,
+      "/resume",
+    ),
+    `[Download the PDF](${page(resume.path)}): ${resume.pages} page, ${resume.paper}, ${resume.size}, updated ${resume.updated}.`,
+    `The same facts as text, with more detail: [About ${profile.name}](${mdUrl("/about")}).`,
     contactBlock(),
   );
 }
@@ -392,6 +407,7 @@ export function llmsTxt() {
       `Focus: ${profile.focus.join(", ")}`,
       `Currently: ${experience[0].role}, ${experience[0].org}; open to ${profile.openTo.toLowerCase()}`,
       `Contact: ${profile.email}`,
+      `Resume (PDF): ${page(profile.resume.path)}`,
       `Profiles: ${profile.links.github}, ${profile.links.linkedin}`,
     ]),
     `Every page on this site has a markdown version at the same URL with ".md" appended; the homepage is ${mdUrl("/")}. ${siteUrl}/llms-full.txt has the whole site in one file.`,
@@ -399,6 +415,7 @@ export function llmsTxt() {
       "## About",
       bullets([
         `[About ${profile.name}](${mdUrl("/about")}): bio, experience, education, skills, awards and quick answers`,
+        `[Resume](${mdUrl("/resume")}): the one-page PDF resume, at ${page(profile.resume.path)}`,
         `[Homepage](${mdUrl("/")}): the portfolio at a glance`,
       ]),
     ),
@@ -465,6 +482,8 @@ export function markdownFor(segments: string[]): MarkdownDoc | null {
         return { body: homeMarkdown(), canonical: page("/") };
       case "about":
         return { body: aboutMarkdown(), canonical: page("/about") };
+      case "resume":
+        return { body: resumeMarkdown(), canonical: page("/resume") };
       case "projects":
         return { body: projectsMarkdown(), canonical: page("/projects") };
       case "research":
@@ -500,6 +519,7 @@ export function markdownPaths(): string[][] {
   return [
     ["index"],
     ["about"],
+    ["resume"],
     ["projects"],
     ["research"],
     ...projects.map((p) => ["projects", p.slug]),

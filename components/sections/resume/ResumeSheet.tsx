@@ -94,10 +94,10 @@ export default function ResumeSheet() {
           transition={{ duration: 0.35, delay: 0.75, ease: easings.primary }}
         />
 
-        {/* "Click me" stamp, only while hovering. */}
+        {/* "Click me" stamp hanging off the bottom edge, only while hovering, so it never covers the page. */}
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute bottom-6 right-6 flex items-center gap-2 border-[3px] border-[#111] bg-[#111] px-3 py-2 font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#F0EBE0] opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100"
+          className="pointer-events-none absolute -bottom-5 right-8 flex rotate-[3deg] items-center gap-2 border-[3px] border-[#111] bg-[#E8420A] px-3 py-2 font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#111] opacity-0 transition-[opacity,transform] duration-200 group-hover:translate-y-1 group-hover:opacity-100 group-focus-visible:opacity-100"
         >
           Open full PDF &#8599;
         </span>

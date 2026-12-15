@@ -236,7 +236,7 @@ export function resumeMarkdown() {
       "/resume",
     ),
     `[Download the PDF](${page(resume.path)}): ${resume.pages} page, ${resume.paper}, ${resume.size}, updated ${resume.updated}.`,
-    `The same facts as text, with more detail: [About ${profile.name}](${mdUrl("/about")}).`,
+    `The same story as a web page, with links to every project and patent: [About ${profile.name}](${mdUrl("/about")}).`,
     contactBlock(),
   );
 }

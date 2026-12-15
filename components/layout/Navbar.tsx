@@ -66,7 +66,10 @@ const SECTIONS = [
 function ResumeTag({ compact = false }: { compact?: boolean }) {
   return (
     <motion.div
-      className="pointer-events-auto relative"
+      // Below 360px the name needs the room; the menu and hero still link it.
+      className={`pointer-events-auto relative ${compact ? "max-[359px]:hidden" : ""}`}
+      // whileTap makes Motion add tabIndex=0; the link inside takes focus.
+      tabIndex={-1}
       initial={{ rotate: -4 }}
       whileHover={{ rotate: 0, y: -2 }}
       whileTap={{ rotate: 0, y: 1 }}

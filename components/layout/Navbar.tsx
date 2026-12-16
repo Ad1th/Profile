@@ -38,7 +38,6 @@ const NAV_LINKS: { label: string; section: string }[] = [
 const MENU_LINKS: { label: string; section?: string; href?: string }[] = [
   { label: "HOME", section: "hero" },
   { label: "RESEARCH", href: "/research" },
-  { label: "RESUME", href: "/resume" },
   { label: "ABOUT", section: "about" },
   { label: "SKILLS", section: "skills" },
   { label: "EXPERIENCE", section: "experience" },
@@ -58,55 +57,6 @@ const SECTIONS = [
   "hackathons",
   "contact",
 ];
-
-/**
- * The resume link: a tilted lime tag with a dog-eared corner, so it reads
- * as "the document" next to the plain section links. Straightens on hover.
- */
-function ResumeTag({ compact = false }: { compact?: boolean }) {
-  return (
-    <motion.div
-      // Below 360px the name needs the room; the menu and hero still link it.
-      className={`pointer-events-auto relative ${compact ? "max-[359px]:hidden" : ""}`}
-      // whileTap makes Motion add tabIndex=0; the link inside takes focus.
-      tabIndex={-1}
-      initial={{ rotate: -4 }}
-      whileHover={{ rotate: 0, y: -2 }}
-      whileTap={{ rotate: 0, y: 1 }}
-      transition={{ duration: 0.16, ease: easings.editorial }}
-    >
-      <Link
-        href="/resume"
-        className="relative inline-flex items-center border-[2px] border-[#111] bg-[#CFDE00] text-[#111] outline-none focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#E8420A]"
-        style={{
-          fontFamily: "var(--font-archivo), sans-serif",
-          fontSize: compact ? 12 : 14,
-          fontWeight: 900,
-          letterSpacing: "-0.03em",
-          lineHeight: 1,
-          textTransform: "uppercase",
-          padding: compact ? "6px 13px 5px 8px" : "6px 16px 5px 10px",
-          boxShadow: "3px 3px 0 #111",
-        }}
-      >
-        Resume
-        {/* Dog-ear: page colour outside the fold, ink inside it. */}
-        <span
-          aria-hidden="true"
-          className="absolute"
-          style={{
-            top: -2,
-            right: -2,
-            width: compact ? 9 : 10,
-            height: compact ? 9 : 10,
-            background:
-              "linear-gradient(225deg, #F0EBE0 0 50%, #111 50% 100%)",
-          }}
-        />
-      </Link>
-    </motion.div>
-  );
-}
 
 /** Leave modified clicks (new tab, new window) to the browser. */
 function isPlainClick(e: MouseEvent) {
@@ -326,8 +276,6 @@ export default function Navbar() {
             );
           })}
 
-          <ResumeTag />
-
           <span className="h-[18px] w-[2px] bg-[#111]" />
 
           {/* Grid icon — acts as hamburger hint on desktop */}
@@ -351,9 +299,8 @@ export default function Navbar() {
           </button>
         </div>
 
-        {/* ── Mobile: resume tag + hamburger ─────────────────────────────── */}
+        {/* ── Mobile: hamburger ─────────────────────────────── */}
         <div className="flex items-center gap-[14px] md:hidden">
-        <ResumeTag compact />
         <button
           className="pointer-events-auto flex md:hidden items-center justify-center cursor-pointer"
           onClick={() => setMobileOpen((o) => !o)}

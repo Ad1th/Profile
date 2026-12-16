@@ -6,7 +6,6 @@ const DISPLAY = "var(--font-anton), 'Arial Black', Impact, sans-serif";
 const SITE_LINKS = [
   { href: "/", label: "Home" },
   { href: "/about", label: "About" },
-  { href: "/resume", label: "Resume" },
   { href: "/projects", label: "Projects" },
   { href: "/research", label: "Research" },
 ];

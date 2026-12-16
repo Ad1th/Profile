@@ -17,12 +17,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: url("/"), lastModified, images: [portrait] },
     { url: url("/about"), lastModified, images: [portrait] },
-    {
-      url: url("/resume"),
-      lastModified: profile.resume.updated,
-      images: [url(profile.resume.preview.path)],
-    },
-    { url: url(profile.resume.path), lastModified: profile.resume.updated },
     { url: url("/projects"), lastModified },
     { url: url("/research"), lastModified },
     ...projects.map((project) => {

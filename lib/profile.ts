@@ -73,24 +73,6 @@ export const profile = {
     Languages: ["Python", "JavaScript", "Go", "C", "SQL"],
   },
   spokenLanguages: ["English", "Hindi", "Telugu", "Kannada", "French"],
-  /**
-   * The one-page PDF resume in public/resume, and a picture of it for the
-   * /resume page. To update: replace the PDF (same file name), re-render the
-   * preview (`pdftoppm -r 200 -png -singlefile`), and bump `updated`.
-   */
-  resume: {
-    path: "/resume/Adith_Manikonda_Resume.pdf",
-    fileName: "Adith_Manikonda_Resume.pdf",
-    updated: "2026-12-12",
-    pages: 1,
-    paper: "A4",
-    size: "175 KB",
-    preview: {
-      path: "/resume/resume-preview.png",
-      width: 1654,
-      height: 2339,
-    },
-  },
 } as const;
 
 export type ExperienceItem = {

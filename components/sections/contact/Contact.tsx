@@ -326,46 +326,6 @@ export default function Contact() {
                 </span>
               </a>
 
-              {/* RESUME */}
-              <a
-                href="/resume"
-                className="group flex items-center justify-between border-b border-[#F0EBE0]/10 pb-5 sm:pb-7 transition-[transform,box-shadow,background-color,border-color,color,opacity] duration-500 hover:border-[#E8420A]/35"
-              >
-                <div className="flex items-start gap-8">
-                  <span className="mt-1 font-mono text-[12px] uppercase tracking-[0.14em] text-[#E8420A]">
-                    05
-                  </span>
-
-                  <div>
-                    <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#8A8B6D]">
-                      RESUME
-                    </div>
-
-                    <div
-                      className="
-                          mt-4
-                          text-[clamp(1.6rem,2vw,2.5rem)]
-                          tracking-[-0.04em]
-                          text-[#F0EBE0]
-                          transition-[transform,box-shadow,background-color,border-color,color,opacity]
-                          duration-500
-                          group-hover:translate-x-1
-                          group-hover:text-white
-                        "
-                      style={{
-                        fontFamily:
-                          'var(--font-cormorant), "Cormorant Garamond", Georgia, serif',
-                      }}
-                    >
-                      one page, PDF
-                    </div>
-                  </div>
-                </div>
-
-                <span className="translate-x-0 text-3xl text-[#E8420A] transition-[transform,box-shadow,background-color,border-color,color,opacity] duration-500 group-hover:translate-x-2">
-                  →
-                </span>
-              </a>
             </div>
           </div>
         </div>

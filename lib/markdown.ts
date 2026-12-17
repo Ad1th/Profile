@@ -110,7 +110,7 @@ function experienceBlock() {
     bullets(
       experience.map(
         (item) =>
-          `**${item.role}, ${item.org}** (${item.start}${item.end ? ` to ${item.end}` : " to present"}): ${item.summary}`,
+          `**${item.org ? `${item.role}, ${item.org}` : item.role}** (${item.start}${item.end ? ` to ${item.end}` : " to present"}): ${item.summary}`,
       ),
     ),
   );

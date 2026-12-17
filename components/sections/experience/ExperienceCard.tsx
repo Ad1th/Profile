@@ -8,7 +8,7 @@ export type ExperienceEntry = {
   id: string;
   role: string;
   title: string;
-  org: string;
+  org?: string;
   location?: string;
   dateRange: string;
   status: "ACTIVE" | "COMPLETE" | "CONTRIBUTING";
@@ -462,16 +462,18 @@ export default function ExperienceCard(
         </h3>
 
         <div style={{ marginBottom: 12 }}>
-          <div
-            style={{
-              fontFamily: "var(--font-sans), sans-serif",
-              fontSize: compact ? 12 : 14,
-              fontWeight: 600,
-              color: isContributor ? "#C8C0B4" : "#111",
-            }}
-          >
-            {entry.org}
-          </div>
+          {entry.org && (
+            <div
+              style={{
+                fontFamily: "var(--font-sans), sans-serif",
+                fontSize: compact ? 12 : 14,
+                fontWeight: 600,
+                color: isContributor ? "#C8C0B4" : "#111",
+              }}
+            >
+              {entry.org}
+            </div>
+          )}
           {entry.location && (
             <div
               style={{

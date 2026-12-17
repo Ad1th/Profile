@@ -32,7 +32,7 @@ export const profile = {
   bio: [
     "Adith works on the parts of software that have to hold up under load: databases and query engines, real-time backends, observability and reliability tooling, and the embedded hardware where software meets the physical world.",
     "Recent work includes AetherQuery, an approximate analytical query engine over DuckDB, PostgreSQL and MySQL; a cache-conscious symbol table in C11 with constant-time scope teardown; archAIc, a chaos and anomaly detection platform for instrumented microservices; and Switchboard, a reverse proxy and load balancer written in Go. Adith is named on two published Indian patent applications, one for an assistive perception system for visually impaired users and one for a wave energy harvester with maximum power point tracking and IoT telemetry.",
-    "Adith is Technical Head of the Mozilla Firefox Club at VIT Vellore, has interned at IIT Hyderabad and Matrix Capital, and is open to backend, systems and infrastructure internships.",
+    "Adith is Technical Head of the Mozilla Firefox Club at VIT Vellore, has interned at IIT Hyderabad, and is open to backend, systems and infrastructure internships.",
   ],
   email: "hello@adith.xyz",
   location: "Vellore, Tamil Nadu, India",
@@ -77,7 +77,7 @@ export const profile = {
 
 export type ExperienceItem = {
   role: string;
-  org: string;
+  org?: string;
   orgUrl?: string;
   location?: string;
   start: string;
@@ -112,7 +112,6 @@ export const experience: ExperienceItem[] = [
   },
   {
     role: "Software Development Intern",
-    org: "Matrix Capital",
     start: "May 2025",
     end: "Jun 2025",
     summary:

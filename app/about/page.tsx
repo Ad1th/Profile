@@ -143,7 +143,7 @@ export default function AboutPage() {
                 </p>
                 <div>
                   <h3 className="text-lg font-bold leading-7">
-                    {item.role}, {item.org}
+                    {item.org ? `${item.role}, ${item.org}` : item.role}
                   </h3>
                   <p className="mt-1 leading-7 text-[#111]/72">{item.summary}</p>
                 </div>

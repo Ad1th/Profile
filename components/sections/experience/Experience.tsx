@@ -14,7 +14,6 @@ const entries: ExperienceEntry[] = [
     id: "04",
     role: "INTERNSHIP",
     title: "Software Development Intern",
-    org: "Matrix Capital",
     dateRange: "MAY 2025 – JUN 2025",
     status: "COMPLETE",
     bullets: [

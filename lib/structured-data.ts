@@ -115,7 +115,7 @@ export function personNode() {
         startDate: isoDate(item.start),
         memberOf: {
           "@type": "Organization",
-          name: item.org,
+          name: item.org ?? "",
           ...(item.orgUrl ? { sameAs: item.orgUrl } : {}),
         },
       })),

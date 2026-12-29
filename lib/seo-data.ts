@@ -338,7 +338,7 @@ export const projects: Project[] = [
     year: "2026",
     screenshots: ["/images/projects/_placeholder.svg"],
     github: "https://github.com/Ad1th/Renderd",
-    website: "https://renderd.vercel.app",
+    website: "https://renderd.adith.xyz",
     featured: true,
     category: "Systems / Backend",
     tags: ["Systems", "Realtime"],
@@ -349,7 +349,7 @@ export const projects: Project[] = [
       approach:
         "Two Rust daemons talk peer to peer over QUIC. The Mac captures frames zero-copy with ScreenCaptureKit and encodes HEVC or H.264 on the VideoToolbox hardware encoder. Control messages go on one QUIC stream as Protobuf, while video goes as datagrams that the viewer reassembles in order, with retransmit for lost fragments and bitrate and resolution that adapt to delay and loss. The Windows side decodes on the GPU through Media Foundation and presents with Direct3D 11 without a copy back to the CPU.",
       limits:
-        "One direction only: a Mac host on macOS 13 or later with Apple Silicon, and a Windows 10 or later viewer. Text sharpness at lower resolution steps is still being tuned, and end to end latency numbers are not yet published.",
+        "Mac, Windows and Linux work in any mix, but a Mac needs Apple Silicon and macOS 13 or later, extending a Windows PC needs the free Virtual Display Driver, and extending Linux needs a recent GNOME or KDE Plasma. Text sharpness at lower resolution steps is still being tuned, and end to end latency numbers are not yet published.",
     },
   },
   {

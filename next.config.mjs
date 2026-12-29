@@ -27,7 +27,7 @@ const nextConfig = {
     return [
       {
         source: "/renderd",
-        destination: "https://renderd.vercel.app",
+        destination: "https://renderd.adith.xyz",
         permanent: true,
       },
     ];
